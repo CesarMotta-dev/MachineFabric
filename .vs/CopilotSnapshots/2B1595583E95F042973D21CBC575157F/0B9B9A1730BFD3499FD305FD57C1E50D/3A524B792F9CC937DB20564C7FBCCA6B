@@ -1,0 +1,101 @@
+﻿using System.Text;
+using System.Collections.Generic;
+
+// Autor: Cesar Bedoya
+// Versión duplicada de los modelos en el proyecto raíz para facilitar ejecución
+// sin referencias entre proyectos. Recomendado consolidar en un único proyecto.
+namespace Machine_Fabric
+{
+    // CPU: contiene nombre, socket y consumo (Watts)
+    public class CPU
+    {
+        public string Nombre { get; set; }
+        public string Socket { get; set; }
+        public int ConsumoWatts { get; set; }
+        public override string ToString() => $"{Nombre} (Socket {Socket}, {ConsumoWatts}W)";
+    }
+
+    // Motherboard: socket y tipo de RAM soportado
+    public class Motherboard
+    {
+        public string Nombre { get; set; }
+        public string Socket { get; set; }
+        public string TipoRAM { get; set; }
+        public override string ToString() => $"{Nombre} (Socket {Socket}, {TipoRAM})";
+    }
+
+    // Módulo RAM
+    public class RAM
+    {
+        public string Nombre { get; set; }
+        public string Tipo { get; set; }
+        public override string ToString() => $"{Nombre} ({Tipo})";
+    }
+
+    // Tarjeta gráfica
+    public class GPU
+    {
+        public string Nombre { get; set; }
+        public int ConsumoRecomendadoWatts { get; set; }
+        public override string ToString() => $"{Nombre} ({ConsumoRecomendadoWatts}W)";
+    }
+
+    // Fuente de poder
+    public class PSU
+    {
+        public string Nombre { get; set; }
+        public int CapacidadWatts { get; set; }
+        public override string ToString() => $"{Nombre} ({CapacidadWatts}W)";
+    }
+
+    // Almacenamiento
+    public class Storage
+    {
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+        public override string ToString() => $"{Nombre} - {Descripcion}";
+    }
+
+    // Chasis
+    public class Chassis
+    {
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+        public override string ToString() => $"{Nombre} - {Descripcion}";
+    }
+
+    // Producto final ensamblado
+    public class Computadora
+    {
+        public CPU CPU { get; set; }
+        public Motherboard Motherboard { get; set; }
+        public RAM RAM { get; set; }
+        public GPU GPU { get; set; }
+        public PSU PSU { get; set; }
+        public Storage Storage { get; set; }
+        public Chassis Chassis { get; set; }
+
+        // Genera una ficha técnica textual para mostrar en la UI
+        public string ObtenerFichaTecnica()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("--- Ficha Técnica de la Computadora ---");
+            sb.AppendLine($"CPU: {CPU}");
+            sb.AppendLine($"Placa Madre: {Motherboard}");
+            sb.AppendLine($"Memoria RAM: {RAM}");
+            sb.AppendLine($"GPU: {GPU}");
+            sb.AppendLine($"Fuente de Poder: {PSU}");
+            sb.AppendLine($"Almacenamiento: {Storage}");
+            sb.AppendLine($"Chasis: {Chassis}");
+            sb.AppendLine($"Consumo estimado (CPU+GPU+margen100W): {CPU.ConsumoWatts + GPU.ConsumoRecomendadoWatts + 100}W");
+            return sb.ToString();
+        }
+    }
+
+    // Resultado de la validación
+    public class ResultadoValidacion
+    {
+        public bool EsCompatible { get; set; }
+        public List<string> Mensajes { get; } = new List<string>();
+    }
+}

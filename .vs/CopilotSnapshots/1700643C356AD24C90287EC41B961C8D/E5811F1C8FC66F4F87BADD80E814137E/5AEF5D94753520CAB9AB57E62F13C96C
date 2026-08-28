@@ -1,0 +1,31 @@
+﻿using System;
+using System.Text;
+
+namespace LibraryLoanBuilder.Models
+{
+    public class LoanReceipt
+    {
+        public User User { get; set; }
+        public Book Book { get; set; }
+        public DateTime LoanDate { get; set; }
+        public DateTime DueDate { get; set; }
+
+        // Opcionales
+        public string? Reminder { get; set; }
+        public string? FinePolicy { get; set; }
+        public string? EbookLink { get; set; }
+
+        public string GetSummary()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine($"Usuario: {User}");
+            sb.AppendLine($"Libro: {Book}");
+            sb.AppendLine($"Préstamo: {LoanDate:yyyy-MM-dd}");
+            sb.AppendLine($"Devolver antes de: {DueDate:yyyy-MM-dd}");
+            if (!string.IsNullOrEmpty(Reminder)) sb.AppendLine($"Recordatorio: {Reminder}");
+            if (!string.IsNullOrEmpty(FinePolicy)) sb.AppendLine($"Política de multas: {FinePolicy}");
+            if (!string.IsNullOrEmpty(EbookLink)) sb.AppendLine($"eBook: {EbookLink}");
+            return sb.ToString();
+        }
+    }
+}

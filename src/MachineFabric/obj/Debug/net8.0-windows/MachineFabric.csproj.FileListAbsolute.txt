@@ -1,0 +1,14 @@
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\bin\Debug\net8.0-windows\MachineFabric.exe
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\bin\Debug\net8.0-windows\MachineFabric.deps.json
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\bin\Debug\net8.0-windows\MachineFabric.runtimeconfig.json
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\bin\Debug\net8.0-windows\MachineFabric.dll
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\bin\Debug\net8.0-windows\MachineFabric.pdb
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.AssemblyInfoInputs.cache
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.AssemblyInfo.cs
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.csproj.CoreCompileInputs.cache
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.dll
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\refint\MachineFabric.dll
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.pdb
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\MachineFabric.genruntimeconfig.cache
+C:\Users\cesar\source\repos\Machine Fabric\src\MachineFabric\obj\Debug\net8.0-windows\ref\MachineFabric.dll

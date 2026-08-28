@@ -1,0 +1,112 @@
+﻿using MachineFabric.Models;
+
+namespace MachineFabric.Builders
+{
+    // Builder base que implementa la mayoría de la lógica compartida
+    public abstract class BaseBuilder : IPCBuilder
+    {
+        protected Computadora computadora = new Computadora();
+
+        public virtual IPCBuilder WithCPU(CPU cpu)
+        {
+            computadora.CPU = cpu;
+            return this;
+        }
+
+        public virtual IPCBuilder WithMotherboard(Motherboard motherboard)
+        {
+            computadora.Motherboard = motherboard;
+            return this;
+        }
+
+        public virtual IPCBuilder WithRAM(RAM ram)
+        {
+            computadora.RAM = ram;
+            return this;
+        }
+
+        public virtual IPCBuilder WithGPU(GPU gpu)
+        {
+            computadora.GPU = gpu;
+            return this;
+        }
+
+        public virtual IPCBuilder WithPSU(PSU psu)
+        {
+            computadora.PSU = psu;
+            return this;
+        }
+
+        public virtual IPCBuilder WithStorage(Storage storage)
+        {
+            computadora.Storage = storage;
+            return this;
+        }
+
+        public virtual IPCBuilder WithChassis(Chassis chassis)
+        {
+            computadora.Chassis = chassis;
+            return this;
+        }
+
+        public virtual Computadora GetComputadora()
+        {
+            return computadora;
+        }
+    }
+
+    // Preset: Gamer Extremo
+    public class GamerExtremoBuilder : BaseBuilder
+    {
+        public GamerExtremoBuilder()
+        {
+            // Se inicializan componentes consistentes para este preset
+            WithCPU(new CPU { Nombre = "AMD Ryzen 9 7950X", Socket = "AM5", ConsumoWatts = 170 });
+            WithMotherboard(new Motherboard { Nombre = "ASUS ROG X670E", Socket = "AM5", TipoRAM = "DDR5" });
+            WithRAM(new RAM { Nombre = "Corsair Vengeance 32GB", Tipo = "DDR5" });
+            WithGPU(new GPU { Nombre = "NVIDIA RTX 4090", ConsumoRecomendadoWatts = 450 });
+            WithPSU(new PSU { Nombre = "Corsair RM1000x", CapacidadWatts = 1000 });
+            WithStorage(new Storage { Nombre = "Samsung 980 Pro 2TB", Descripcion = "NVMe M.2" });
+            WithChassis(new Chassis { Nombre = "Lian Li O11", Descripcion = "Full Tower" });
+        }
+    }
+
+    // Preset: Gamer Económico
+    public class GamerEconomicoBuilder : BaseBuilder
+    {
+        public GamerEconomicoBuilder()
+        {
+            WithCPU(new CPU { Nombre = "AMD Ryzen 5 5600", Socket = "AM4", ConsumoWatts = 65 });
+            WithMotherboard(new Motherboard { Nombre = "MSI B550M", Socket = "AM4", TipoRAM = "DDR4" });
+            WithRAM(new RAM { Nombre = "Kingston Fury 16GB", Tipo = "DDR4" });
+            WithGPU(new GPU { Nombre = "NVIDIA RTX 3050", ConsumoRecomendadoWatts = 130 });
+            WithPSU(new PSU { Nombre = "EVGA 600 BR", CapacidadWatts = 600 });
+            WithStorage(new Storage { Nombre = "Crucial P2 1TB", Descripcion = "NVMe" });
+            WithChassis(new Chassis { Nombre = "NZXT H510", Descripcion = "Mid Tower" });
+        }
+    }
+
+    // Preset: Streamer
+    public class StreamerBuilder : BaseBuilder
+    {
+        public StreamerBuilder()
+        {
+            WithCPU(new CPU { Nombre = "Intel Core i7-13700K", Socket = "LGA1700", ConsumoWatts = 125 });
+            WithMotherboard(new Motherboard { Nombre = "Gigabyte Z790 AORUS", Socket = "LGA1700", TipoRAM = "DDR5" });
+            WithRAM(new RAM { Nombre = "G.Skill Trident Z 32GB", Tipo = "DDR5" });
+            WithGPU(new GPU { Nombre = "NVIDIA RTX 4070 Ti", ConsumoRecomendadoWatts = 285 });
+            WithPSU(new PSU { Nombre = "Seasonic Focus 850W", CapacidadWatts = 850 });
+            WithStorage(new Storage { Nombre = "Samsung 970 EVO Plus 1TB", Descripcion = "NVMe" });
+            WithChassis(new Chassis { Nombre = "Fractal Define 7", Descripcion = "Mid Tower" });
+        }
+    }
+
+    // Builder dinámico para ensamblaje personalizado
+    public class CustomBuilder : BaseBuilder
+    {
+        public CustomBuilder() : base()
+        {
+            // Computadora vacía; las propiedades se asignan por el usuario
+        }
+    }
+}

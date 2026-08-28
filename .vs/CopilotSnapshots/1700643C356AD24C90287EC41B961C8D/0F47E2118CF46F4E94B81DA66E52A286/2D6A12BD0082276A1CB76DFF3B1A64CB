@@ -1,0 +1,51 @@
+﻿# Especificación SDD — Sistema de selección de vehículo de reparto
+
+Autor: Cesar Bedoya
+
+1. Problema
+
+En una pequeña empresa de reparto urbano el despachador debe asignar un vehículo adecuado para cada pedido. Los pedidos difieren en dos parámetros críticos: peso del paquete (kg) y distancia del destino (km). Los vehículos disponibles (bicicleta, moto y furgoneta) tienen capacidades y rangos distintos. Crear objetos de vehículo en múltiples lugares del código conduce a lógica duplicada y riesgo de inconsistencias cuando cambian las reglas de asignación.
+
+2. Qué hace el sistema y quién lo utiliza
+
+- Sistema: dado un pedido (peso, distancia) selecciona y crea el tipo de vehículo más apropiado y simula el intento de entrega.
+- Usuario: el despachador (persona o servicio) que solicita asignación rápida de vehículo.
+
+3. Necesidad de crear objetos
+
+Cada pedido requiere instanciar un objeto vehículo con propiedades (capacidad, autonomía) y comportamiento (realizar entrega). Es preferible centralizar la creación para aplicar reglas de negocio y facilitar mantenimiento.
+
+4. Requisitos
+
+- FR1: El sistema debe seleccionar Bicicleta si el peso <= 5 kg y distancia <= 5 km.
+- FR2: El sistema debe seleccionar Moto si el peso <= 20 kg y distancia <= 50 km.
+- FR3: El sistema debe seleccionar Furgoneta para pedidos que excedan las reglas anteriores.
+- FR4: La creación de vehículos debe estar encapsulada en una fábrica para evitar lógica de construcción dispersa.
+- FR5: Debe existir una clase que reciba la petición de entrega, solicite el vehículo a la fábrica y muestre si la entrega fue posible.
+- NFR1: Código sencillo y documentado para presentación en clase.
+
+5. Patrón seleccionado y justificación
+
+- Patrón: Factory Method (método fábrica).
+- Justificación: Permite encapsular la lógica de selección/creación de subclases (Bicicleta, Moto, Furgoneta) en un único punto. Evita if/else repetidos por toda la aplicación y facilita modificar las reglas de selección sin tocar el código cliente. Además facilita la extensión (añadir un nuevo tipo de vehículo) sin afectar clientes existentes.
+
+6. Diseño propuesto
+
+Clases principales:
+- IVehicle (interfaz): define operaciones y propiedades comunes (Nombre, CapacidadKg, MaxDistanceKm, Deliver()).
+- Bicycle, Motorbike, Van: implementaciones concretas de IVehicle.
+- DeliveryRequest: DTO con PesoKg y DistanciaKm.
+- VehicleFactory: implementa el Factory Method: CreateVehicle(DeliveryRequest) -> IVehicle.
+- Dispatcher: usa VehicleFactory para obtener un IVehicle y solicita la entrega.
+
+Diagrama simplificado (texto):
+
+DeliveryRequest --> VehicleFactory.CreateVehicle() --> IVehicle (Bicycle/Motorbike/Van)
+Dispatcher --usa--> VehicleFactory y luego invoca IVehicle.Deliver()
+
+7. Criterios de aceptación
+
+- CA1: Para (peso=3kg, distancia=3km) la fábrica debe crear una Bicicleta y Deliver() debe retornar éxito.
+- CA2: Para (peso=10kg, distancia=30km) la fábrica debe crear una Moto.
+- CA3: Para (peso=30kg, distancia=100km) la fábrica debe crear una Furgoneta.
+- CA4: Cambiando la política en VehicleFactory se deben observar nuevas selecciones sin modificar Dispatcher.

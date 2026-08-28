@@ -1,0 +1,33 @@
+﻿using LibraryLoanBuilder.Models;
+using System;
+
+namespace LibraryLoanBuilder.Builders
+{
+    public class ReceiptDirector
+    {
+        public LoanReceipt CreateSimpleReceipt(User user, Book book, DateTime loanDate, DateTime dueDate)
+        {
+            var builder = new LoanReceiptBuilder();
+            return builder
+                .WithUser(user)
+                .WithBook(book)
+                .WithLoanDate(loanDate)
+                .WithDueDate(dueDate)
+                .Build();
+        }
+
+        public LoanReceipt CreateFullReceipt(User user, Book book, DateTime loanDate, DateTime dueDate)
+        {
+            var builder = new LoanReceiptBuilder();
+            return builder
+                .WithUser(user)
+                .WithBook(book)
+                .WithLoanDate(loanDate)
+                .WithDueDate(dueDate)
+                .WithReminder("Se enviará un recordatorio 3 días antes de la fecha de devolución")
+                .WithFinePolicy("Multa de $1 por día de retraso")
+                .WithEbookLink("https://library.example/ebooks/1234")
+                .Build();
+        }
+    }
+}

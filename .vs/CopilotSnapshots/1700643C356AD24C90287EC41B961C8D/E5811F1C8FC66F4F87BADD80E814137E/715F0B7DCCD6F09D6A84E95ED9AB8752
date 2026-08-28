@@ -1,0 +1,17 @@
+﻿using LibraryLoanBuilder.Models;
+using System;
+
+namespace LibraryLoanBuilder.Builders
+{
+    public interface ILoanReceiptBuilder
+    {
+        ILoanReceiptBuilder WithUser(User user);
+        ILoanReceiptBuilder WithBook(Book book);
+        ILoanReceiptBuilder WithLoanDate(DateTime loanDate);
+        ILoanReceiptBuilder WithDueDate(DateTime dueDate);
+        ILoanReceiptBuilder WithReminder(string reminder);
+        ILoanReceiptBuilder WithFinePolicy(string finePolicy);
+        ILoanReceiptBuilder WithEbookLink(string link);
+        LoanReceipt Build();
+    }
+}

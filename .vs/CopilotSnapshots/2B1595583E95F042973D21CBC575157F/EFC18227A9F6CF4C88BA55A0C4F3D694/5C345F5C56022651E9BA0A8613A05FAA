@@ -1,0 +1,19 @@
+﻿using MachineFabric.Models;
+
+namespace MachineFabric.Builders
+{
+    // Interfaz fluida para el patrón Builder. Cada método devuelve la misma interfaz
+    // para permitir encadenamiento (Fluent Interface). GetComputadora devuelve el producto.
+    public interface IPCBuilder
+    {
+        IPCBuilder WithCPU(CPU cpu);
+        IPCBuilder WithMotherboard(Motherboard motherboard);
+        IPCBuilder WithRAM(RAM ram);
+        IPCBuilder WithGPU(GPU gpu);
+        IPCBuilder WithPSU(PSU psu);
+        IPCBuilder WithStorage(Storage storage);
+        IPCBuilder WithChassis(Chassis chassis);
+
+        Computadora GetComputadora();
+    }
+}
